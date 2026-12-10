@@ -298,6 +298,7 @@ pub(super) fn elf_e_flags(architecture: Architecture, sess: &Session) -> u32 {
             // Use the explicitly given ABI.
             match &sess.target.options.llvm_abiname {
                 LlvmAbi::O32 if is_32bit => e_flags |= elf::EF_MIPS_ABI_O32,
+                LlvmAbi::EABI if is_32bit => e_flags |= elf::EF_MIPS_ABI_EABI32,
                 LlvmAbi::N32 if !is_32bit => e_flags |= elf::EF_MIPS_ABI2,
                 LlvmAbi::N64 if !is_32bit => {}
                 // The rest is invalid (which is already ensured by the target spec check).
