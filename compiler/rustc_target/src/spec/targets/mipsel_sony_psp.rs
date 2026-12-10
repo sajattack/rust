@@ -38,7 +38,7 @@ pub(crate) fn target() -> Target {
 
             // PSP does not support trap-on-condition instructions.
             llvm_args: cvs!["-mno-check-zero-division"],
-            llvm_abiname: LlvmAbi::O32,
+            llvm_abiname: LlvmAbi::EABI,
             pre_link_args,
             link_script: Some(LINKER_SCRIPT.into()),
             ..
