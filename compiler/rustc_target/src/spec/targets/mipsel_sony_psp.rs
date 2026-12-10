@@ -32,13 +32,22 @@ pub(crate) fn target() -> Target {
             cpu: "mips2".into(),
             linker: Some("rust-lld".into()),
             relocation_model: RelocModel::Static,
-
             // PSP FPU only supports single precision floats.
             features: "+single-float".into(),
-
+            // The linker is too dumb to figure this out on it's own
+            // despite already passing both of these to the compiler
+            late_link_args: TargetOptions::link_args(
+                LinkerFlavor::Gnu(Cc::No, Lld::No),
+                &[
+                    "-mllvm",
+                    "-target-abi=eabi",
+                    "-mllvm",
+                    "-mattr=+single-float",
+                ],
+            ),
             // PSP does not support trap-on-condition instructions.
             llvm_args: cvs!["-mno-check-zero-division"],
-            llvm_abiname: LlvmAbi::O32,
+            llvm_abiname: LlvmAbi::EABI,
             pre_link_args,
             link_script: Some(LINKER_SCRIPT.into()),
             ..
