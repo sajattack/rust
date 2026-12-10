@@ -2002,6 +2002,7 @@ crate::target_spec_enum! {
         Lp64s = "lp64s",
         // MIPS
         O32 = "o32",
+        EABI = "eabi",
         N32 = "n32",
         N64 = "n64",
         // PowerPC
