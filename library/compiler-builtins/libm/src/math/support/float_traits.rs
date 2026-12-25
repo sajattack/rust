@@ -429,6 +429,7 @@ macro_rules! float_impl {
                     }
                 }
             }
+            #[inline]
             fn fma(self, y: Self, z: Self) -> Self {
                 cfg_select_nofmt! {
                     // fma is not yet available in `core`
